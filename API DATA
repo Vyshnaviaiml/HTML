@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Data with Array Methods</title>
+</head>
+<body>
+    <h1>API Data Manipulation Example</h1>
+    <button id="fetchData">Fetch Data</button>
+
+    <div id="result"></div>
+
+    <script>
+        // API URL (using a public API for demonstration)
+        const apiUrl = 'https://jsonplaceholder.typicode.com/posts';
+
+        // Function to fetch and process the data
+        async function fetchData() {
+            try {
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+
+                // Example Array Methods:
+                
+                // 1. Map - Extracts specific data from each object (title in this case)
+                const titles = data.map(post => post.title);
+
+                // 2. Filter - Filters out posts with an id greater than 50
+                const filteredPosts = data.filter(post => post.id > 50);
+
+                // 3. Reduce - Calculates the total length of all titles combined
+                const totalTitleLength = titles.reduce((total, title) => total + title.length, 0);
+
+                // Display results
+                displayResults(titles, filteredPosts, totalTitleLength);
+            } catch (error) {
+                console.error('Error fetching data:', error);
+            }
+        }
+
+        // Function to display results in the DOM
+        function displayResults(titles, filteredPosts, totalTitleLength) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `
+                <h2>Extracted Titles</h2>
+                <ul>
+                    ${titles.map(title => `<li>${title}</li>`).join('')}
+                </ul>
+                <h2>Filtered Posts (ID > 50)</h2>
+                <ul>
+                    ${filteredPosts.map(post => `<li>${post.title}</li>`).join('')}
+                </ul>
+                <h2>Total Length of All Titles</h2>
+                <p>${totalTitleLength}</p>
+            `;
+        }
+
+        // Event listener for the button
+        document.getElementById('fetchData').addEventListener('click', fetchData);
+    </script>
+</body>
+</html>
